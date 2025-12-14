@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎄 Merry Christmas 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #0b3d2e, #031a12);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+    .header {
+      width: 100vw;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    h1 {
+      margin-top: 32px;
+      margin-bottom: 10px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #ffd700, #fff, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(255,215,0,0.9);
+      text-align: center;
+      pointer-events: auto;
+      z-index: 41;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .header-decor-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      min-height: 180px;
+      pointer-events: none;
+      z-index: 43;
+      margin-bottom: 8px;
+    }
+    .header-left {
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      min-width: 180px;
+      height: 180px;
+    }
+    /* SVG ông già Noel */
+    .santa-img {
+      width: 110px;
+      height: 110px;
+      margin-right: 18px;
+      z-index: 44;
+      filter: drop-shadow(0 0 32px #fff);
+      animation: santaWave 4s infinite;
+      pointer-events: none;
+      background: none;
+      display: block;
+    }
+    @keyframes santaWave {
+      0%,100% { transform: rotate(-5deg) scale(1);}
+      20% {transform: rotate(5deg) scale(1.08);}
+      40% {transform: rotate(-5deg) scale(1.07);}
+      60% {transform: rotate(5deg) scale(1.08);}
+      80% {transform: rotate(-5deg) scale(1);}
+    }
+    .decor-random-left,
+    .decor-random-right {
+      position: relative;
+      height: 140px;
+      width: 100px;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .icon-christmas {
+      position: absolute;
+      font-size: 44px;
+      user-select: none;
+      animation: float 3s ease-in-out infinite;
+      text-shadow: 0 0 10px #fff, 0 0 3px #000, 2px 2px 0 #000, -2px -2px 0 #000;
+      opacity: 0.89;
+      z-index: 46;
+      filter: drop-shadow(0 0 7px #fff);
+    }
+    @keyframes float {
+      0% { transform: translateY(0);}
+      50% { transform: translateY(-10px);}
+      100% { transform: translateY(0);}
+    }
+    .header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 180px;
+      flex: 1;
+    }
+    .tinsel {
+      position: relative;
+      font-size: 54px;
+      filter: drop-shadow(0 0 8px gold);
+      z-index: 43;
+      animation: fadeIn 2.5s forwards 2s;
+      opacity: 0;
+      margin: 0 10px;
+      pointer-events: none;
+      text-align: center;
+      text-shadow: 0 0 16px #ffd700;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .header-right {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      min-width: 180px;
+      height: 180px;
+      position: relative;
+    }
+    /* --- SVG cây thông --- */
+    .tree-svg {
+      width: 140px;
+      height: 170px;
+      display: block;
+      filter: drop-shadow(0 0 22px #45df7a);
+      margin-left: 10px;
+      margin-right: 8px;
+      z-index: 47;
+      background: none;
+      pointer-events: none;
+    }
+    /* --- Hiệu ứng tuyết --- */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 18px;
+      animation: snow linear infinite;
+      opacity: 0.85;
+      z-index: 60;
+      pointer-events: none;
+      text-shadow: 0 0 10px #fff;
+    }
+    @keyframes snow {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+    /* --- Message --- */
+    .message {
+      position: absolute;
+      top: 58%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 3s forwards 2s;
+      z-index: 50;
+      width: 370px;
+      pointer-events: none;
+    }
+    .name {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      text-align: center;
+      background: linear-gradient(90deg, #ffd700, #fff, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255,215,0,0.9);
+      z-index: 51;
+      filter: drop-shadow(0 0 12px #ffd700);
+    }
+    .wish {
+      font-size: 22px;
+      opacity: 0.93;
+      z-index: 51;
+      text-shadow: 0 0 8px #fff;
+      margin-bottom: 12px;
+    }
+    .noel-decor {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      animation: fadeIn 2s forwards 2.5s;
+      opacity: 0;
+      font-size: 34px;
+      filter: drop-shadow(0 0 7px #fff);
+      z-index: 50;
+      text-shadow: 0 0 12px #fff, 0 0 3px #000, 2px 2px 0 #000, -2px -2px 0 #000;
+    }
+    @media (max-width: 600px) {
+      .message {
+        width: 96vw;
+      }
+      .tinsel {
+        font-size: 31px;
+      }
+      .header-decor-row {
+        min-height: 110px;
+      }
+      .header-left, .header-right {
+        min-width: 90px;
+        height: 110px;
+      }
+      .tree-svg { width: 70px; height: 90px;}
+      .santa-img { width: 50px; height: 50px;}
+      .icon-christmas { font-size: 26px;}
+      .name { font-size: 30px;}
+      .wish { font-size: 15px;}
+      .noel-decor { font-size: 18px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">
+      <span style="color:#ffd700;">🎄</span>
+      Merry Christmas
+      <span style="color:#ffd700;">🎄</span>
+    </h1>
+    <div class="header-decor-row">
+      <div class="header-left">
+        <!-- SVG ông già Noel -->
+        <svg class="santa-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="180" rx="45" ry="18" fill="#000" opacity="0.12"/>
+          <circle cx="100" cy="95" r="60" fill="#fff"/>
+          <ellipse cx="100" cy="105" rx="48" ry="53" fill="#F3C08B"/>
+          <ellipse cx="100" cy="95" rx="56" ry="56" fill="#F44336"/>
+          <ellipse cx="100" cy="105" rx="40" ry="46" fill="#F3C08B"/>
+          <ellipse cx="100" cy="60" rx="52" ry="32" fill="#fff"/>
+          <ellipse cx="100" cy="50" rx="22" ry="14" fill="#F44336"/>
+          <circle cx="70" cy="110" r="8" fill="#fff"/>
+          <circle cx="130" cy="110" r="8" fill="#fff"/>
+          <ellipse cx="84" cy="125" rx="7" ry="8" fill="#fff"/>
+          <ellipse cx="116" cy="125" rx="7" ry="8" fill="#fff"/>
+          <ellipse cx="100" cy="155" rx="16" ry="10" fill="#fff"/>
+          <ellipse cx="100" cy="150" rx="13" ry="9" fill="#F3C08B"/>
+          <ellipse cx="100" cy="146" rx="8" ry="5" fill="#EA9860"/>
+          <ellipse cx="100" cy="140" rx="4" ry="2" fill="#EA9860"/>
+          <!-- Mắt -->
+          <ellipse cx="85" cy="110" rx="5" ry="6" fill="#222"/>
+          <ellipse cx="115" cy="110" rx="5" ry="6" fill="#222"/>
+          <!-- Miệng -->
+          <path d="M90 130 Q100 135 110 130" stroke="#C97C3E" stroke-width="4" fill="none"/>
+          <!-- Lông mày -->
+          <path d="M80 100 Q85 95 90 100" stroke="#C97C3E" stroke-width="3" fill="none"/>
+          <path d="M110 100 Q115 95 120 100" stroke="#C97C3E" stroke-width="3" fill="none"/>
+          <!-- Mũ -->
+          <ellipse cx="100" cy="44" rx="34" ry="14" fill="#F44336"/>
+          <circle cx="100" cy="22" r="18" fill="#fff"/>
+          <ellipse cx="100" cy="35" rx="20" ry="10" fill="#F44336"/>
+          <circle cx="100" cy="36" r="10" fill="#fff" opacity="0.7"/>
+        </svg>
+        <div class="decor-random-left"></div>
+      </div>
+      <div class="header-center">
+        <div class="tinsel">🔔🧦🎀✨🎉🎄</div>
+      </div>
+      <div class="header-right">
+        <div class="decor-random-right"></div>
+        <!-- SVG cây thông đẹp -->
+        <svg class="tree-svg" viewBox="0 0 140 170" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="70" cy="162" rx="36" ry="12" fill="#000" opacity="0.13"/>
+          <rect x="58" y="124" width="24" height="32" rx="7" fill="#875A36"/>
+          <polygon points="70,10 130,80 10,80" fill="#21A446" stroke="#117C36" stroke-width="3"/>
+          <polygon points="70,45 120,110 20,110" fill="#1E8F4D" stroke="#117C36" stroke-width="3"/>
+          <polygon points="70,80 110,140 30,140" fill="#25B55A" stroke="#117C36" stroke-width="3"/>
+          <circle cx="95" cy="60" r="7" fill="#F44336" stroke="#fff" stroke-width="2"/>
+          <circle cx="55" cy="80" r="6" fill="#FFD600" stroke="#fff" stroke-width="2"/>
+          <circle cx="115" cy="120" r="6" fill="#2196F3" stroke="#fff" stroke-width="2"/>
+          <circle cx="45" cy="125" r="6" fill="#FF69B4" stroke="#fff" stroke-width="2"/>
+          <circle cx="70" cy="110" r="5" fill="#fff" stroke="#FFD600" stroke-width="2"/>
+          <polygon points="70,0 75,17 93,17 78,27 83,44 70,34 57,44 62,27 47,17 65,17" fill="#FFD600" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="message">
+    <div class="noel-decor">
+      🎁 🎀 🎄 🎅 🌟 🔔
+    </div>
+    <div class="name">Bé Beo</div>
+    <div class="wish">🎄 Chúc Bé Beo một mùa Noel thật ấm áp, luôn vui vẻ, được yêu thương và hạnh phúc mỗi ngày 💖</div>
+    <div class="noel-decor">
+      🎊 🎉 🧦 ✨ 🎁 🦌
+    </div>
+  </div>
+  <!-- Nhạc Merry Christmas (link hoạt động) -->
+  <audio id="bg-music" src="https://cdn.pixabay.com/audio/2023/11/24/audio_165074.mp3" loop></audio>
+  <script>
+    // Hiệu ứng tuyết
+    const snowCount = 40;
+    for (let i = 0; i < snowCount; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.innerHTML = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = 5 + Math.random() * 5 + 's';
+      snow.style.fontSize = 10 + Math.random() * 12 + 'px';
+      document.body.appendChild(snow);
+    }
+    // Tuần lộc/người tuyết dải đều bên trái
+    const decorLeft = document.querySelector('.decor-random-left');
+    const icons = ['☃️', '🦌'];
+    const iconCount = 6;
+    for (let i = 0; i < iconCount; i++) {
+      const icon = document.createElement('div');
+      icon.className = 'icon-christmas';
+      icon.innerHTML = icons[i % 2];
+      icon.style.left = (8 + Math.random() * 70) + 'px';
+      icon.style.top = (12 + i * 22) + 'px';
+      icon.style.animationDelay = (Math.random()*2) + 's';
+      decorLeft.appendChild(icon);
+    }
+    // Tuần lộc/người tuyết dải đều bên phải
+    const decorRight = document.querySelector('.decor-random-right');
+    for (let i = 0; i < iconCount; i++) {
+      const icon = document.createElement('div');
+      icon.className = 'icon-christmas';
+      icon.innerHTML = icons[(i + 1) % 2];
+      icon.style.left = (12 + Math.random() * 70) + 'px';
+      icon.style.top = (12 + i * 22) + 'px';
+      icon.style.animationDelay = (Math.random()*2) + 's';
+      decorRight.appendChild(icon);
+    }
+    // Tự động phát nhạc Merry Christmas (link hoạt động)
+    const music = document.getElementById('bg-music');
+    music.volume = 0.5;
+    function playMusic() {
+      music.play().catch(()=>{});
+    }
+    playMusic();
+    document.body.addEventListener('click', function() {
+      if (music.paused) playMusic();
+    }, { once: true });
+  </script>
+</body>
+</html>
